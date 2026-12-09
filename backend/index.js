@@ -15,7 +15,10 @@ const transporter = nodemailer.createTransport({
 
 const app = new Elysia()
   .use(cors({
-    origin: "http://localhost:3000",
+     origin: [
+    "http://localhost:3000",
+    "https://aurelia-residences-one.vercel.app"
+  ],
   }))
   .get("/", () => ({
     message: "Aurelia Residences Backend is running!",
@@ -53,6 +56,9 @@ Message: ${message}
       return { success: false, message: "Unable to send email." };
     }
   })
-  .listen(3001);
+.listen({
+  port: Number(process.env.PORT || 3001),
+  hostname: "0.0.0.0",
+});
 
 console.log("Backend running at http://localhost:3001");
