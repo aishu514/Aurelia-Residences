@@ -26,7 +26,7 @@ export default function ContactForm() {
     setStatus("Sending...");
 
     try {
-      const response = await fetch("http://localhost:3001/api/contact", {
+      const response = await fetch("https://aurelia-residences-p0gy.onrender.com/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
